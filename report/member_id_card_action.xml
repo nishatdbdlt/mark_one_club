@@ -1,0 +1,12 @@
+<odoo>
+    <record id="action_member_id_card" model="ir.actions.report">
+        <field name="name">Member ID Card</field>
+        <field name="model">dsl.club.member</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mark_one_club.member_id_card</field>
+        <field name="report_file">mark_one_club.member_id_card</field>
+        <field name="print_report_name">'Member_ID_Card_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_dsl_club_member" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

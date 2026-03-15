@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_club_payment_tree" model="ir.ui.view">
+        <field name="name">dsl.club.payment.tree</field>
+        <field name="model">dsl.club.payment</field>
+        <field name="arch" type="xml">
+            <tree create="true" edit="false" delete="false">
+                <field name="payment_id" />
+                <field name="name" />
+                <field name="applicant_name" />
+                <field name="membership_type_id" />
+                <field name="registration_fee" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_club_payment_form" model="ir.ui.view">
+        <field name="name">dsl.club.payment.form</field>
+        <field name="model">dsl.club.payment</field>
+        <field name="arch" type="xml">
+            <form create="true" edit="false" delete="false">
+                <header>
+                    <button
+                        name="action_pay"
+                        type="object"
+                        string="Confirm Payment"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,paid" />
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="payment_id" />
+                            <field name="name" />
+                            <field name="applicant_name" />
+                        </group>
+
+                        <group>
+                            <field name="membership_type_id" />
+                            <field name="registration_fee" />
+                        </group>
+
+                        <group>
+                            <field name="payment_method"/>
+                            <field name="reference"/>
+                            <field name="payment_date"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_club_payment" model="ir.actions.act_window">
+        <field name="name">Application Payments</field>
+        <field name="res_model">dsl.club.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

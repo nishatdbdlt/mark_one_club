@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="mail_template_member_greeting" model="mail.template">
+        <field name="name">Member Greeting Mail</field>
+        <field name="model_id" ref="mark_one_club.model_dsl_club_application" />
+
+        <field name="subject">Welcome to Mark One Club – Your Member ID: {{ object.member_id.name or '' }}</field>
+
+        <field name="email_from">{{ user.email or 'info@markoneclub.com' }}</field>
+        <field name="email_to">{{ object.member_id.email }}</field>
+
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;"> 
+                    Dear <strong t-out="object.member_id.member_name or ''" /><br /><br />
+                    Congratulations 🎉<br /><br /> 
+                    Your membership application has been approved by our CEO. You are now officially a member of <strong>Mark One Club</strong>.<br /><br />
+
+                    <strong>Your Member ID:</strong> <t t-out="object.member_id.name or ''" /><br /><br /> 
+                    We warmly welcome you to our community.<br /><br /> 
+                    Best Regards,<br /> 
+                    Mark One Club Team 
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

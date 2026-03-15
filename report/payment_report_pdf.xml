@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <template id="payment_report_pdf">
+        <t t-call="web.external_layout">
+            <main>
+                <h2 style="text-align:center;">Member Payment Report</h2>
+
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Name</th>
+                            <th>Member Type</th>
+                            <th class="text-end">Registration</th>
+                            <th class="text-end">Subscription</th>
+                            <th class="text-end">Paid</th>
+                            <th class="text-end">Due</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Initialize totals -->
+                        <t t-set="total_reg" t-value="0" />
+                        <t t-set="total_sub" t-value="0" />
+                        <t t-set="total_paid" t-value="0" />
+                        <t t-set="total_due" t-value="0" />
+
+                        <!-- Data rows -->
+                        <t t-foreach="docs" t-as="rec">
+                            <tr>
+                                <td>
+                                    <t t-esc="rec.member_id.name" />
+                                </td>
+                                <td>
+                                    <t t-esc="rec.member_name" />
+                                </td>
+                                <td>
+                                    <t t-esc="rec.member_type" />
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="rec.registration_amount" />
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="rec.subscription_amount" />
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="rec.paid" />
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="rec.due" />
+                                </td>
+                            </tr>
+
+                            <!-- Accumulate totals -->
+                            <t t-set="total_reg" t-value="total_reg + rec.registration_amount" />
+                            <t t-set="total_sub" t-value="total_sub + rec.subscription_amount" />
+                            <t t-set="total_paid" t-value="total_paid + rec.paid" />
+                            <t t-set="total_due" t-value="total_due + rec.due" />
+                        </t>
+
+                        <!-- TOTAL ROW -->
+                        <tr style="font-weight:bold; border-top:2px solid #000;">
+                            <td colspan="3" class="text-end">TOTAL</td>
+                            <td class="text-end">
+                                <t t-esc="total_reg" />
+                            </td>
+                            <td class="text-end">
+                                <t t-esc="total_sub" />
+                            </td>
+                            <td class="text-end">
+                                <t t-esc="total_paid" />
+                            </td>
+                            <td class="text-end">
+                                <t t-esc="total_due" />
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </main>
+        </t>
+    </template>
+</odoo>

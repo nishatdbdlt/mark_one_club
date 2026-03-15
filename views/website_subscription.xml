@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="website_subscription_apply">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-7">
+
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h4 class="mb-0">Apply for Subscription</h4>
+                            </div>
+
+                            <div class="card-body">
+                                <t t-if="member">
+
+                                    <form action="/membership/subscription/submit"
+                                        method="post">
+
+                                        <input type="hidden"
+                                            name="csrf_token"
+                                            t-att-value="request.csrf_token()" />
+
+                                        <input type="hidden"
+                                            name="member_id"
+                                            t-att-value="member.id" />
+
+                                        <!-- MEMBER INFO -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Member</label>
+                                            <input type="text"
+                                                class="form-control"
+                                                t-att-value="member.member_name"
+                                                readonly="readonly" />
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Membership Type</label>
+                                            <input type="text"
+                                                class="form-control"
+                                                t-att-value="member.membership_type_id.name"
+                                                readonly="readonly" />
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Monthly Fee</label>
+                                            <input type="text"
+                                                id="monthly_fee"
+                                                class="form-control"
+                                                t-att-value="member.membership_type_id.subscription_fee"
+                                                readonly="readonly" />
+                                        </div>
+
+                                        <!-- START DATE -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Start Date</label>
+                                            <input type="date"
+                                                name="start_date"
+                                                id="start_date"
+                                                class="form-control"
+                                                t-att-value="today"
+                                                required="required" />
+                                        </div>
+
+                                        <!-- MONTHS PAID -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Months Paid</label>
+                                            <input type="number"
+                                                name="months"
+                                                id="months"
+                                                class="form-control"
+                                                min="1"
+                                                placeholder="Enter number of months"
+                                                required="required" />
+                                        </div>
+
+                                        <!-- GENERATED VALUES (PREVIEW) -->
+                                        <div class="mb-3">
+                                            <label class="form-label">End Date</label>
+                                            <input type="text"
+                                                id="end_date_preview"
+                                                class="form-control"
+                                                readonly="readonly" />
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label">Total Amount</label>
+                                            <input type="text"
+                                                id="amount_preview"
+                                                class="form-control"
+                                                readonly="readonly" />
+                                        </div>
+
+                                        <button type="submit"
+                                            class="btn btn-success w-100">
+                                            Submit Subscription
+                                        </button>
+
+                                    </form>
+                                </t>
+
+                                <t t-else="">
+                                    <div class="alert alert-warning">
+                                        You are not an approved member yet.
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPTIONAL JS FOR LIVE PREVIEW -->
+            <script>
+                (function () {
+                const monthsInput = document.getElementById("months");
+                const startDateInput = document.getElementById("start_date");
+                const feeInput = document.getElementById("monthly_fee");
+                const endDatePreview = document.getElementById("end_date_preview");
+                const amountPreview = document.getElementById("amount_preview");
+
+                function calculate() {
+                const months = parseInt(monthsInput.value || 0);
+                const fee = parseFloat(feeInput.value || 0);
+                const startDate = new Date(startDateInput.value);
+
+                if (!months || !startDateInput.value) {
+                endDatePreview.value = "";
+                amountPreview.value = "";
+                return;
+                }
+
+                const endDate = new Date(startDate);
+                endDate.setMonth(endDate.getMonth() + months);
+
+                endDatePreview.value =
+                endDate.toISOString().split("T")[0];
+
+                amountPreview.value = (months * fee).toFixed(2);
+                }
+
+                monthsInput.addEventListener("input", calculate);
+                startDateInput.addEventListener("change", calculate);
+                })();
+            </script>
+
+        </t>
+    </template>
+
+</odoo>

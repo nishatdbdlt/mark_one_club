@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template id="portal_member_dashboard">
+    <t t-call="portal.portal_layout">
+        <div class="container">
+
+            <h3>My Profile</h3>
+            <p>
+                <strong>Member ID:</strong>
+                <t t-esc="member.name" />
+            </p>
+            <p>
+                <strong>Status:</strong>
+                <t t-esc="member.state" />
+            </p>
+
+            <hr />
+
+            <h4>Applications</h4>
+            <ul>
+                <t t-foreach="applications" t-as="app">
+                    <li>
+                        <t t-esc="app.name" /> - <t t-esc="app.state" />
+                    </li>
+                </t>
+            </ul>
+
+            <h4>Payments</h4>
+            <ul>
+                <t t-foreach="payments" t-as="pay">
+                    <li>
+                        <t t-esc="pay.payment_id" /> - <t t-esc="pay.amount" />
+                    </li>
+                </t>
+            </ul>
+
+            <h4>Subscriptions</h4>
+            <ul>
+                <t t-foreach="subscriptions" t-as="sub">
+                    <li>
+                        <t t-esc="sub.subscription_id" /> - <t t-esc="sub.state" />
+                    </li>
+                </t>
+            </ul>
+
+        </div>
+    </t>
+</template>

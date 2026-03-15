@@ -1,0 +1,68 @@
+<odoo>
+    <template id="member_id_card">
+        <t t-call="web.basic_layout">
+
+            <!-- FIX: define company -->
+            <t t-set="company" t-value="env.company" />
+
+            <main>
+                <t t-foreach="docs" t-as="member">
+                    <div
+                        style="width:350px;height:220px;border:2px solid #000;padding:10px;font-size:12px;margin-bottom:10px">
+
+                        <!-- HEADER -->
+                        <div style="display:flex;align-items:center;">
+                            <img t-if="company.logo"
+                                t-att-src="'data:image/png;base64,%s' % company.logo"
+                                style="height:50px;" />
+                            <strong style="margin-left:10px;" t-esc="company.name" />
+                        </div>
+
+                        <hr />
+
+                        <!-- BODY -->
+                        <table style="width:100%;">
+                            <tr>
+                                <td>Name</td>
+                                <td t-esc="member.member_name" />
+                            </tr>
+                            <tr>
+                                <td>Member ID</td>
+                                <td t-esc="member.name" />
+                            </tr>
+                            <tr>
+                                <td>Mobile</td>
+                                <td t-esc="member.mobile" />
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td t-esc="member.email" />
+                            </tr>
+                            <tr>
+                                <td>Blood Group</td>
+                                <td t-esc="member.blood_group" />
+                            </tr>
+                            <tr>
+                                <td>Membership</td>
+                                <td t-esc="member.membership_type_id.name" />
+                            </tr>
+                        </table>
+
+                        <!-- BARCODE -->
+                        <!-- <div style="text-align:center;margin-top:6px;">
+                            <img
+                                t-att-src="'/report/barcode/?type=Code128&amp;value=%s&amp;width=300&amp;height=50' % member.name" />
+                        </div> -->
+
+                        <!-- FOOTER -->
+                        <!-- <div style="margin-top:2px;display:flex;justify-content:space-between;">
+                            <span>Authorized Signature</span>
+                            <span>____________</span>
+                        </div> -->
+
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+</odoo>

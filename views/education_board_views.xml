@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_dsl_club_education_board_tree" model="ir.ui.view">
+        <field name="name">dsl.club.education.board.tree</field>
+        <field name="model">dsl.club.education.board</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code" />
+                <field name="name" />
+                <field name="company_id" />
+                <field name="active" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dsl_club_education_board_form" model="ir.ui.view">
+        <field name="name">dsl.club.education.board.form</field>
+        <field name="model">dsl.club.education.board</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code" />
+                        <field name="name" />
+                        <field name="company_id" />
+                    </group>
+                    <group>
+                        <field name="note" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action -->
+    <record id="action_dsl_club_education_board" model="ir.actions.act_window">
+        <field name="name">Education Boards</field>
+        <field name="res_model">dsl.club.education.board</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

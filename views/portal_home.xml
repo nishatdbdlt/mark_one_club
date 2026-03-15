@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- <template id="portal_my_home" inherit_id="portal.portal_my_home">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            
+        </xpath>
+
+    </template> -->
+</odoo>
+
+<!-- <div class="col-lg-6 col-md-6 mb-3">
+                <a href="/my/membership"
+                    class="card h-100 text-decoration-none shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            My Membership
+                        </h5>
+                        <p class="card-text text-muted">
+                            View your membership profile, applications,
+                            payments and subscriptions.
+                        </p>
+                    </div>
+                </a>
+            </div> -->
+
+<!-- <odoo>
+
+    <template id="portal_my_home_application"
+        inherit_id="portal.portal_my_home"
+        priority="20">
+
+        <xpath expr="//div[contains(@class,'o_portal_my_home')]" position="inside">
+
+            <div class="col-lg-3 col-md-4 col-sm-6 o_portal_docs">
+                <a href="/my/applications" class="text-decoration-none">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="mb-1">Applications</h5>
+                            <span class="badge bg-primary">
+                                <t t-esc="application_count or 0" />
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </xpath>
+
+    </template>
+
+</odoo> -->
+
+
+<!-- <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/my/applications</t>
+                <t t-set="title">Applications</t>
+                <t t-set="placeholder_count" t-value="'application_count'"/>
+            </t> -->

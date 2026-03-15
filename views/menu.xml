@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_dsl_club_root"
+        name="DSL Club"
+        sequence="35"
+    />
+
+    <!-- Applications -->
+    <menuitem
+        id="menu_dsl_club_application"
+        name="Applications"
+        parent="menu_dsl_club_root"
+        action="action_dsl_club_application"
+        groups="mark_one_club.group_receptionist,mark_one_club.group_manager,mark_one_club.group_ceo"
+        sequence="10"
+    />
+
+    <!-- Members -->
+    <menuitem
+        id="menu_dsl_club_member"
+        name="Members"
+        parent="menu_dsl_club_root"
+        action="action_dsl_club_member"
+        groups="mark_one_club.group_manager,mark_one_club.group_ceo"
+        sequence="20"
+    />
+
+    <!-- Subscriptions -->
+    <menuitem
+        id="menu_dsl_club_subscription"
+        name="Subscriptions"
+        parent="menu_dsl_club_root"
+        action="action_dsl_club_subscription"
+        groups="mark_one_club.group_manager,mark_one_club.group_ceo"
+        sequence="30"
+    />
+
+    <!-- Payment -->
+     <menuitem
+        id="menu_club_payment"
+        name="Payments"
+        parent="menu_dsl_club_root"
+        action="action_club_payment"
+        groups="mark_one_club.group_receptionist,mark_one_club.group_manager,mark_one_club.group_ceo"
+        sequence="40"
+    />
+
+    <!-- Report -->
+    <menuitem
+        id="menu_club_reports"
+        name="Reports"
+        parent="menu_dsl_club_root"
+        groups="mark_one_club.group_ceo"
+        sequence="50"
+    />
+
+    <menuitem
+        id="menu_member_payment_report"
+        name="Member Payment Report"
+        parent="menu_club_reports"
+        action="action_payment_report_wizard"
+    />
+
+    <!-- Configuration -->
+    <menuitem
+        id="menu_dsl_club_configuration"
+        name="Configuration"
+        parent="menu_dsl_club_root"
+        groups="mark_one_club.group_manager,mark_one_club.group_ceo"
+        sequence="60"
+    />
+
+    <menuitem
+        id="menu_dsl_club_member_type"
+        name="Membership Types"
+        parent="menu_dsl_club_configuration"
+        action="action_dsl_club_member_type"
+    />
+
+    <menuitem
+        id="menu_dsl_club_education_board"
+        name="Education Boards"
+        parent="menu_dsl_club_configuration"
+        action="action_dsl_club_education_board"
+    />
+
+</odoo>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <!-- Application Tree View -->
+    <record id="view_dsl_club_application_tree" model="ir.ui.view">
+        <field name="name">dsl.club.application.tree</field>
+        <field name="model">dsl.club.application</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="applicant_name" />
+                <field name="mobile" />
+                <field name="membership_type_id" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Application Form View -->
+    <record id="view_dsl_club_application_form" model="ir.ui.view">
+        <field name="name">dsl.club.application.form</field>
+        <field name="model">dsl.club.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object"
+                        string="Submit" class="btn-primary"
+                        groups="mark_one_club.group_receptionist" invisible="state != 'draft'" />
+
+                    <button name="action_verify" type="object"
+                        string="Verify" groups="mark_one_club.group_manager"
+                        invisible="state != 'submitted'" />
+
+                    <button name="action_payment_received" type="object"
+                        string="Confirm Payment" groups="mark_one_club.group_manager"
+                        invisible="state != 'verified'" />
+
+                    <button name="action_assign_membership" type="object"
+                        string="Assign Membership" groups="mark_one_club.group_ceo"
+                        invisible="state != 'paid'" />
+
+                    <button name="action_ceo_approve" type="object"
+                        string="CEO Approve" groups="mark_one_club.group_ceo" class="btn-success"
+                        invisible="state != 'membership_assigned'" />
+
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,submitted,verified,paid,membership_assigned,approved" />
+                </header>
+
+                <sheet>
+
+                    <!-- IMAGE -->
+                    <div class="oe_avatar">
+                        <field name="image"
+                            widget="image"
+                            options="{'preview_image': 'image'}" />
+                    </div>
+
+                    <group>
+                        <!-- Basic Information -->
+                        <group string="Basic Information">
+                            <field name="name" readonly="1" />
+                            <field name="applicant_name" />
+                            <field name="member_id" readonly="1" />
+                        </group>
+
+                        <!-- Contact Details -->
+                        <group string="Contact Details">
+                            <field name="mobile" />
+                            <field name="email" />
+                        </group>
+
+                        <!-- Personal Details -->
+                        <group string="Personal Details">
+                            <field name="gender" />
+                            <field name="blood_group" />
+                            <field name="date_of_birth" />
+                        </group>
+
+                        <!-- Membership Details -->
+                        <group string="Membership Details">
+                            <field name="membership_type_id" />
+                            <field name="payment_id" />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Education">
+                            <field name="education_ids">
+                                <tree editable="bottom">
+                                    <field name="type" />
+                                    <field name="board_id" />
+                                    <field name="subject" />
+                                    <field name="result" />
+                                    <field name="year" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group string="Notes">
+                        <field name="note" />
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_dsl_club_application" model="ir.actions.act_window">
+        <field name="name">Applications</field>
+        <field name="res_model">dsl.club.application</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

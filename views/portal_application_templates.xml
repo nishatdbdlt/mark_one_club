@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Applications List -->
+    <template id="portal_my_applications" name="My Applications">
+        <t t-call="portal.portal_layout">
+
+            <div class="o_portal_wrap">
+                <h2 class="mb-3">My Applications</h2>
+
+                <t t-if="applications">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Membership</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="applications" t-as="app">
+                                <tr>
+                                    <td t-esc="app.name" />
+                                    <td t-esc="app.membership_type_id.name" />
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <t t-esc="app.state" />
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a t-att-href="'/my/application/%s' % app.id"
+                                            class="btn btn-sm btn-primary">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+
+                <t t-else="">
+                    <div class="alert alert-info">
+                        No applications found.
+                    </div>
+                </t>
+
+            </div>
+
+        </t>
+    </template>
+
+    <!-- Application Detail -->
+    <template id="portal_application_detail" name="Application Detail">
+        <t t-call="portal.portal_layout">
+
+            <div class="o_portal_wrap">
+                <h2> Application: <span class="text-muted" t-esc="application.name" />
+                </h2>
+
+                <table class="table table-borderless mt-3">
+                    <tr>
+                        <th>Membership Type</th>
+                        <td t-esc="application.membership_type_id.name" />
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>
+                            <span class="badge bg-success">
+                                <t t-esc="application.state" />
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td t-esc="application.email" />
+                    </tr>
+                    <tr>
+                        <th>Mobile</th>
+                        <td t-esc="application.mobile" />
+                    </tr>
+                </table>
+
+                <!-- CHATTER -->
+                <div class="mt-4">
+                    <h4>Communication</h4>
+                    <t t-call="mail.chatter">
+                        <t t-set="record" t-value="application" />
+                    </t>
+                </div>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

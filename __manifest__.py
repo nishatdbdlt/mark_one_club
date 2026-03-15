@@ -1,0 +1,43 @@
+{
+    "name": "DSL Club",
+    "author": "Daffodil Software Ltd",
+    "license": "LGPL-3",
+    "version": "17.0.1.1",
+    "depends": ["mail", "website", "portal", "account"],
+    "data": [
+        "security/security.xml",
+        "security/member_portal_rule.xml",
+        "security/ir.model.access.csv",
+
+        "data/sequence.xml",
+        "data/subscription_cron.xml",
+        "data/membership_type_data.xml",
+        "data/education_board_data.xml",
+        "data/mail_template.xml",
+
+        "views/payment_report_wizard_views.xml",
+        "views/payment_report_views.xml",
+        "views/payment_views.xml",
+        "views/application_views.xml",
+        "views/education_board_views.xml",
+        "views/member_views.xml",
+        "views/subscription_views.xml",
+        "views/membership_type_views.xml",
+        # "views/education_board_views.xml",
+        "views/menu.xml",
+
+        "views/website_menu.xml",
+        "views/website_subscription.xml",
+        "views/website_payment.xml",
+        "views/portal_home.xml",
+        "views/portal_member_dashboard.xml",
+        "views/portal_application_templates.xml",
+
+        "report/member_id_card_pdf.xml",
+        "report/member_id_card_action.xml",
+        "report/payment_report_pdf.xml",
+        "report/payment_report_action.xml",
+    ],
+    "installable": True,
+    "application": True,
+}

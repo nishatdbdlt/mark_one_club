@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Portal Layout to add menu items -->
+    <template id="portal_my_home_menu_member" name="Portal layout : member menu entries"
+              inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'application'" t-attf-class="breadcrumb-item #{'active ' if not application else ''}">
+                <a t-if="application" t-attf-href="/my/applications?{{ keep_query() }}">My Applications</a>
+                <t t-else="">My Applications</t>
+            </li>
+            <li t-if="page_name == 'payment'" t-attf-class="breadcrumb-item #{'active ' if not payment else ''}">
+                <a t-if="payment" t-attf-href="/my/payments?{{ keep_query() }}">My Payments</a>
+                <t t-else="">My Payments</t>
+            </li>
+            <li t-if="page_name == 'subscription'" t-attf-class="breadcrumb-item #{'active ' if not subscription else ''}">
+                <a t-if="subscription" t-attf-href="/my/subscriptions?{{ keep_query() }}">My Subscriptions</a>
+                <t t-else="">My Subscriptions</t>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Add Member Info Cards to Portal Home -->
+    <template id="portal_my_home_member_info" name="Portal My Home - Member Info"
+              inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+
+            <!-- Member Profile Card (if member exists) -->
+            <t t-if="member">
+                <div t-attf-class="col-lg-6 col-md-6 mb-3">
+                    <a href="/my/account" class="o_portal_my_doc_card border-0 h-100 d-flex flex-column">
+                        <div class="card-body flex-grow-1">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fa fa-user-circle fa-3x text-primary me-3"></i>
+                                <div class="flex-grow-1">
+                                    <h4 class="mb-0">Member Profile</h4>
+                                    <small class="text-muted">View your membership details</small>
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <p class="mb-1"><strong>Name:</strong> <t t-esc="member.name or partner.name"/></p>
+                                    <p class="mb-1"><strong>Member ID:</strong> <t t-esc="member.member_id or 'N/A'"/></p>
+                                    <p class="mb-1"><strong>Status:</strong>
+                                        <span t-if="member.state == 'active'" class="badge bg-success">Active</span>
+                                        <span t-elif="member.state == 'pending'" class="badge bg-warning">Pending</span>
+                                        <span t-elif="member.state == 'inactive'" class="badge bg-secondary">Inactive</span>
+                                        <span t-else="" class="badge bg-secondary"><t t-esc="member.state"/></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </t>
+
+            <!-- Applications Card -->
+            <div t-attf-class="col-lg-6 col-md-6 mb-3">
+                <a href="/my/applications" class="o_portal_my_doc_card border-0 h-100 d-flex flex-column">
+                    <div class="card-body flex-grow-1">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-file-text-o fa-3x text-info me-3"></i>
+                            <div class="flex-grow-1">
+                                <h4 class="mb-0">My Applications</h4>
+                                <small class="text-muted">View your membership applications</small>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h3 class="text-info mb-0">
+                                    <t t-esc="application_count or 0"/>
+                                </h3>
+                                <small class="text-muted">Total Application(s)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <small class="text-muted">Click to view all applications</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Payments Card -->
+            <div t-attf-class="col-lg-6 col-md-6 mb-3">
+                <a href="/my/payments" class="o_portal_my_doc_card border-0 h-100 d-flex flex-column">
+                    <div class="card-body flex-grow-1">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-credit-card fa-3x text-success me-3"></i>
+                            <div class="flex-grow-1">
+                                <h4 class="mb-0">My Payments</h4>
+                                <small class="text-muted">View your payment history</small>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h3 class="text-success mb-0">
+                                    <t t-esc="payment_count or 0"/>
+                                </h3>
+                                <small class="text-muted">Total Payment(s)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <small class="text-muted">Click to view all payments</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Subscriptions Card -->
+            <div t-attf-class="col-lg-6 col-md-6 mb-3">
+                <a href="/my/subscriptions" class="o_portal_my_doc_card border-0 h-100 d-flex flex-column">
+                    <div class="card-body flex-grow-1">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-refresh fa-3x text-warning me-3"></i>
+                            <div class="flex-grow-1">
+                                <h4 class="mb-0">My Subscriptions</h4>
+                                <small class="text-muted">View your active subscriptions</small>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h3 class="text-warning mb-0">
+                                    <t t-esc="subscription_count or 0"/>
+                                </h3>
+                                <small class="text-muted">Total Subscription(s)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <small class="text-muted">Click to view all subscriptions</small>
+                    </div>
+                </a>
+            </div>
+
+        </xpath>
+    </template>
+
+    <!-- Applications List Page -->
+    <template id="portal_my_applications" name="My Applications">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Applications</t>
+            </t>
+
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3>My Applications</h3>
+                            <span class="badge bg-info"><t t-esc="len(applications)"/> Total</span>
+                        </div>
+
+                        <t t-if="not applications">
+                            <div class="alert alert-info" role="alert">
+                                <i class="fa fa-info-circle"></i> You have no applications yet.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-sm o_portal_my_doc_table">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th>Application #</th>
+                                            <th>Application Date</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="applications" t-as="app">
+                                            <td><strong><t t-esc="app.name"/></strong></td>
+<!--                                            <td><t t-esc="app.application_date" t-options='{"widget": "date"}'/></td>-->
+                                            <td><t t-esc="app.application_type or 'N/A'"/></td>
+                                            <td>
+                                                <span t-if="app.state == 'approved'" class="badge bg-success">
+                                                    <i class="fa fa-check"></i> Approved
+                                                </span>
+                                                <span t-elif="app.state == 'pending'" class="badge bg-warning">
+                                                    <i class="fa fa-clock-o"></i> Pending
+                                                </span>
+                                                <span t-elif="app.state == 'rejected'" class="badge bg-danger">
+                                                    <i class="fa fa-times"></i> Rejected
+                                                </span>
+                                                <span t-elif="app.state == 'draft'" class="badge bg-secondary">
+                                                    <i class="fa fa-file-o"></i> Draft
+                                                </span>
+                                                <span t-else="" class="badge bg-secondary"><t t-esc="app.state"/></span>
+                                            </td>
+                                            <td class="text-end">
+                                                <a t-attf-href="/my/applications/#{app.id}" class="btn btn-sm btn-primary">
+                                                    <i class="fa fa-eye"></i> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Application Detail Page -->
+    <template id="portal_application_detail" name="Application Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3>Application Details</h3>
+                            <a href="/my/applications" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Back to List
+                            </a>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h4 class="mb-0"><t t-esc="application.name"/></h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+<!--                                        <p><strong>Application Date:</strong> <t t-esc="application.application_date" t-options='{"widget": "date"}'/></p>-->
+                                        <p><strong>Type:</strong> <t t-esc="application.application_type or 'N/A'"/></p>
+                                        <p><strong>Status:</strong>
+                                            <span t-if="application.state == 'approved'" class="badge bg-success">Approved</span>
+                                            <span t-elif="application.state == 'pending'" class="badge bg-warning">Pending</span>
+                                            <span t-elif="application.state == 'rejected'" class="badge bg-danger">Rejected</span>
+                                            <span t-else="" class="badge bg-secondary"><t t-esc="application.state"/></span>
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Partner:</strong> <t t-esc="application.partner_id.name"/></p>
+                                        <p t-if="application.email"><strong>Email:</strong> <t t-esc="application.email"/></p>
+                                        <p t-if="application.phone"><strong>Phone:</strong> <t t-esc="application.phone"/></p>
+                                    </div>
+                                </div>
+
+                                <hr/>
+
+<!--                                <div class="row" t-if="application.notes">-->
+<!--                                    <div class="col-12">-->
+<!--                                        <h5>Notes:</h5>-->
+<!--                                        <p><t t-esc="application.notes"/></p>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Payments List Page -->
+    <template id="portal_my_payments" name="My Payments">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Payments</t>
+            </t>
+
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3>My Payments</h3>
+                            <span class="badge bg-success"><t t-esc="len(payments)"/> Total</span>
+                        </div>
+
+                        <t t-if="not payments">
+                            <div class="alert alert-info" role="alert">
+                                <i class="fa fa-info-circle"></i> You have no payment records yet.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-sm o_portal_my_doc_table">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th>Payment #</th>
+                                            <th>Payment Date</th>
+                                            <th>Amount</th>
+                                            <th>Payment Method</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="payments" t-as="payment">
+                                            <td><strong><t t-esc="payment.name"/></strong></td>
+                                            <td><t t-esc="payment.payment_date" t-options='{"widget": "date"}'/></td>
+                                            <td><strong><t t-esc="payment.amount"/></strong></td>
+                                            <td><t t-esc="payment.payment_method or 'N/A'"/></td>
+                                            <td>
+                                                <span t-if="payment.state == 'paid'" class="badge bg-success">
+                                                    <i class="fa fa-check"></i> Paid
+                                                </span>
+                                                <span t-elif="payment.state == 'pending'" class="badge bg-warning">
+                                                    <i class="fa fa-clock-o"></i> Pending
+                                                </span>
+                                                <span t-elif="payment.state == 'cancelled'" class="badge bg-danger">
+                                                    <i class="fa fa-times"></i> Cancelled
+                                                </span>
+                                                <span t-else="" class="badge bg-secondary"><t t-esc="payment.state"/></span>
+                                            </td>
+                                            <td class="text-end">
+                                                <a t-attf-href="/my/payments/#{payment.id}" class="btn btn-sm btn-primary">
+                                                    <i class="fa fa-eye"></i> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Payment Detail Page -->
+    <template id="portal_payment_detail" name="Payment Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3>Payment Details</h3>
+                            <a href="/my/payments" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Back to List
+                            </a>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <h4 class="mb-0"><t t-esc="payment.name"/></h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Payment Date:</strong> <t t-esc="payment.payment_date" t-options='{"widget": "date"}'/></p>
+                                        <p><strong>Amount:</strong> <span class="text-success"><strong><t t-esc="payment.amount"/></strong></span></p>
+                                        <p><strong>Payment Method:</strong> <t t-esc="payment.payment_method or 'N/A'"/></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Status:</strong>
+                                            <span t-if="payment.state == 'paid'" class="badge bg-success">Paid</span>
+                                            <span t-elif="payment.state == 'pending'" class="badge bg-warning">Pending</span>
+                                            <span t-else="" class="badge bg-secondary"><t t-esc="payment.state"/></span>
+                                        </p>
+                                        <p t-if="payment.reference"><strong>Reference:</strong> <t t-esc="payment.reference"/></p>
+                                        <p t-if="payment.name.partner_id"><strong>Member:</strong> <t t-esc="payment.name.partner_id.name"/></p>
+                                    </div>
+                                </div>
+
+                                <hr/>
+
+<!--                                <div class="row" t-if="payment.notes">-->
+<!--                                    <div class="col-12">-->
+<!--                                        <h5>d:</h5>-->
+<!--                                        <p><t t-esc="payment.notes"/></p>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Subscriptions List Page -->
+    <template id="portal_my_subscriptions" name="My Subscriptions">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Subscriptions</t>
+            </t>
+
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3>My Subscriptions</h3>
+                            <span class="badge bg-warning"><t t-esc="len(subscriptions)"/> Total</span>
+                        </div>
+
+                        <t t-if="not subscriptions">
+                            <div class="alert alert-info" role="alert">
+                                <i class="fa fa-info-circle"></i> You have no subscriptions yet.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-sm o_portal_my_doc_table">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th>Subscription #</th>
+                                            <th>Start Date</th>
+                                            <th>End Date</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="subscriptions" t-as="sub">
+                                            <td><strong><t t-esc="sub.name"/></strong></td>
+                                            <td><t t-esc="sub.start_date" t-options='{"widget": "date"}'/></td>
+                                            <td><t t-esc="sub.end_date" t-options='{"widget": "date"}'/></td>
+                                            <td><t t-esc="sub.subscription_type or 'N/A'"/></td>
+                                            <td>
+                                                <span t-if="sub.state == 'active'" class="badge bg-success">
+                                                    <i class="fa fa-check"></i> Active
+                                                </span>
+                                                <span t-elif="sub.state == 'expired'" class="badge bg-danger">
+                                                    <i class="fa fa-times"></i> Expired
+                                                </span>
+                                                <span t-elif="sub.state == 'pending'" class="badge bg-warning">
+                                                    <i class="fa fa-clock-o"></i> Pending
+                                                </span>
+                                                <span t-else="" class="badge bg-secondary"><t t-esc="sub.state"/></span>
+
+                                                </td>
+                                        <td class="text-end">
+                                            <a t-attf-href="/my/subscriptions/#{sub.id}" class="btn btn-sm btn-primary">
+                                                <i class="fa fa-eye"></i> View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- Subscription Detail Page -->
+<template id="portal_subscription_detail" name="Subscription Detail">
+    <t t-call="portal.portal_layout">
+        <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+        <div class="container mt-3">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3>Subscription Details</h3>
+                        <a href="/my/subscriptions" class="btn btn-secondary">
+                            <i class="fa fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h4 class="mb-0"><t t-esc="subscription.name"/></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Start Date:</strong> <t t-esc="subscription.start_date" t-options='{"widget": "date"}'/></p>
+                                    <p><strong>End Date:</strong> <t t-esc="subscription.end_date" t-options='{"widget": "date"}'/></p>
+                                    <p><strong>Type:</strong> <t t-esc="subscription.subscription_type or 'N/A'"/></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Status:</strong>
+                                        <span t-if="subscription.state == 'active'" class="badge bg-success">Active</span>
+                                        <span t-elif="subscription.state == 'expired'" class="badge bg-danger">Expired</span>
+                                        <span t-else="" class="badge bg-secondary"><t t-esc="subscription.state"/></span>
+                                    </p>
+                                    <p t-if="member"><strong>Member:</strong> <t t-esc="member.name"/></p>
+                                    <p t-if="subscription.amount"><strong>Amount:</strong> <t t-esc="subscription.amount"/></p>
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="row" t-if="subscription.description">
+                                <div class="col-12">
+                                    <h5>Description:</h5>
+                                    <p><t t-esc="subscription.description"/></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+</odoo>

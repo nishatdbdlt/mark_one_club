@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_dsl_club_member_kanban" model="ir.ui.view">
+        <field name="name">dsl.club.member.kanban</field>
+        <field name="model">dsl.club.member</field>
+        <field name="arch" type="xml">
+
+            <kanban class="o_kanban_small_column">
+
+                <field name="image" />
+                <field name="member_name" />
+                <field name="name" />
+                <field name="mobile" />
+                <field name="email" />
+                <field name="membership_type_id" />
+                <field name="state" />
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click p-3">
+                            <div class="d-flex align-items-start">
+
+                                <div class="o_kanban_image me-3">
+                                    <field name="image" widget="image" class="rounded"
+                                        style="width: 80px; height: 80px; object-fit: cover;" />
+                                </div>
+
+                                <div class="oe_kanban_details d-flex flex-column">
+                                    <div class="text-center mb-1">
+                                        <strong class="fs-5">
+                                            <t t-esc="record.member_name.value" />
+                                        </strong>
+                                        <div class="text-muted">ID: <t t-esc="record.name.value" /></div>
+                                    </div>
+
+                                    <div class="small">
+                                        <t t-if="record.mobile.raw_value">
+                                            <div>
+                                                <i class="fa fa-phone text-danger me-2" />
+                                                <t t-esc="record.mobile.value" />
+                                            </div>
+                                        </t>
+                                        <t t-if="record.email.raw_value">
+                                            <div>
+                                                <i class="fa fa-envelope-o text-muted me-2" />
+                                                <t t-esc="record.email.value" />
+                                            </div>
+                                        </t>
+                                    </div>
+
+                                    <div class="mt-1">
+                                        <b>Type: </b>
+                                        <t t-esc="record.membership_type_id.value" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-center">
+                                <span class="badge rounded-pill bg-success px-3"
+                                    t-if="record.state.raw_value == 'active'">Active</span>
+                                <span class="badge rounded-pill bg-secondary px-3"
+                                    t-if="record.state.raw_value == 'inactive'">Inactive</span>
+                                <span class="badge rounded-pill bg-danger px-3"
+                                    t-if="record.state.raw_value == 'cancelled'">Cancelled</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="view_dsl_club_member_tree" model="ir.ui.view">
+        <field name="name">dsl.club.member.tree</field>
+        <field name="model">dsl.club.member</field>
+        <field name="arch" type="xml">
+            <tree string="Members" create="False" delete="False">
+                <field name="name" readonly="1" />
+                <field name="member_name" />
+                <field name="mobile" />
+                <field name="email" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dsl_club_member_form" model="ir.ui.view">
+        <field name="name">dsl.club.member.form</field>
+        <field name="model">dsl.club.member</field>
+        <field name="arch" type="xml">
+            <form string="Members" create="False" delete="False">
+                <sheet>
+
+                    <!-- MEMBER IMAGE -->
+                    <div class="oe_avatar">
+                        <field name="image"
+                            widget="image"
+                            options="{'preview_image': 'image'}" />
+                    </div>
+
+                    <group>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"
+                            statusbar_visible="active,inactive,cancelled" />
+
+                        <button name="action_set_active"
+                            string="Set Active"
+                            type="object"
+                            class="btn-primary"
+                            groups="mark_one_club.group_ceo"
+                            invisible="state == 'active'" />
+
+                        <button name="action_set_inactive"
+                            string="Set Inactive"
+                            type="object"
+                            groups="mark_one_club.group_ceo"
+                            invisible="state == 'inactive'" />
+
+                        <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            class="btn-danger"
+                            groups="mark_one_club.group_ceo"
+                            invisible="state == 'cancelled'" />
+
+                        <field name="name" readonly="1" />
+                        <field name="application_id" readonly="1" />
+                        <field name="member_name" />
+                        <field name="membership_type_id" />
+                    </group>
+
+                    <group>
+                        <group string="Personal Information">
+                            <field name="date_of_birth" />
+                            <field name="gender" />
+                            <field name="blood_group" />
+                        </group>
+
+                        <group string="Contact Details">
+                            <field name="mobile" />
+                            <field name="email" />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Education">
+                            <field name="education_ids">
+                                <tree editable="bottom">
+                                    <field name="type" />
+                                    <field name="board_id" />
+                                    <field name="subject" />
+                                    <field name="result" />
+                                    <field name="year" />
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Subscriptions">
+                            <field name="subscription_ids">
+                                <tree>
+                                    <field name="subscription_id" />
+                                    <field name="start_date" />
+                                    <field name="end_date" />
+                                    <field name="months" />
+                                    <field name="missed_months" />
+                                    <field name="state" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dsl_club_member" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">dsl.club.member</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+</odoo>

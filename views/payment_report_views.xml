@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_payment_report_tree" model="ir.ui.view">
+        <field name="name">dsl.club.payment.report.tree</field>
+        <field name="model">dsl.club.payment.report</field>
+        <field name="arch" type="xml">
+            <tree string="Member Payment Report" create="false">
+                <field name="member_id" />
+                <field name="member_name" />
+                <field name="member_type" />
+                <field name="registration_amount" sum="Total Registration" />
+                <field name="subscription_amount" sum="Total Subscription" />
+                <field name="paid" sum="Total Paid" />
+                <field name="due" sum="Total Due" />
+            </tree>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_application_receptionist,application receptionist,model_dsl_club_application,mark_one_club.group_receptionist,1,1,1,0
+access_application_manager,application manager,model_dsl_club_application,mark_one_club.group_manager,1,1,0,0
+access_application_ceo,application ceo,model_dsl_club_application,mark_one_club.group_ceo,1,1,0,0
+access_dsl_club_member_ceo,access.dsl.club.member.ceo,model_dsl_club_member,mark_one_club.group_ceo,1,1,1,0
+
+access_dsl_club_member,access.dsl.club.member,model_dsl_club_member,base.group_user,1,1,0,0
+access_member_type_user,member type user,model_dsl_club_member_type,base.group_user,1,0,0,0
+access_education_board_user,education board user,model_dsl_club_education_board,base.group_user,1,1,1,1
+access_member_education_user,member education user,model_dsl_club_member_education,base.group_user,1,1,1,0
+access_application_education_user,application education user,model_dsl_club_application_education,base.group_user,1,1,1,0
+access_dsl_club_application,access.dsl.club.application,model_dsl_club_application,base.group_user,1,1,1,0
+access_dsl_club_payment,dsl.club.payment,model_dsl_club_payment,base.group_user,1,1,1,0
+access_subscription_user,subscription user,model_dsl_club_subscription,base.group_user,1,1,1,0
+access_dsl_club_payment_report_user,access.dsl.club.payment.report,model_dsl_club_payment_report,base.group_user,1,1,1,1
+access_payment_report_wizard,dsl.club.payment.report.wizard,model_dsl_club_payment_report_wizard,base.group_user,1,1,1,1
+
+access_dsl_club_application_portal,Application portal access,model_dsl_club_application,base.group_portal,1,0,0,0
+access_dsl_club_application_portal,Application portal access,model_dsl_club_application,base.group_portal,1,0,0,0
+access_payment_portal,payment portal,model_dsl_club_payment,base.group_portal,1,0,0,0
+access_member_portal,member portal,model_dsl_club_member,base.group_portal,1,1,0,0
+access_subscription_portal,subscription portal,model_dsl_club_subscription,base.group_portal,1,0,0,0

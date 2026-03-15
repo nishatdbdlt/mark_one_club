@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="menu_apply" model="website.menu">
+        <field name="name">Apply</field>
+        <field name="url">/membership/apply</field>
+        <field name="parent_id" ref="website.main_menu" />
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- <record id="menu_payment" model="website.menu">
+        <field name="name">Payment</field>
+        <field name="url">/membership/payment/</field>
+        <field name="parent_id" ref="website.main_menu" />
+        <field name="sequence">30</field>
+    </record> -->
+
+    <record id="menu_subscription" model="website.menu">
+        <field name="name">Subscription</field>
+        <field name="url">/membership/subscription</field>
+        <field name="parent_id" ref="website.main_menu" />
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="menu_profile" model="website.menu">
+        <field name="name">Profile</field>
+        <field name="url">/membership/profile</field>
+        <field name="parent_id" ref="website.main_menu" />
+        <field name="sequence">50</field>
+    </record>
+
+    <template id="membership_apply_form">
+        <t t-call="website.layout">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h4 class="mb-0">Membership Application</h4>
+                            </div>
+
+                            <div class="card-body">
+                                <form action="/membership/apply/submit" method="post"
+                                    enctype="multipart/form-data">
+
+                                    <input type="hidden" name="csrf_token"
+                                        t-att-value="request.csrf_token()" />
+
+                                    <h5 class="mt-4">Basic Information</h5>
+                                    <!-- FULL NAME -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text"
+                                            name="applicant_name"
+                                            class="form-control"
+                                            required="required" />
+                                    </div>
+
+                                    <!-- EMAIL -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email"
+                                            name="email"
+                                            class="form-control"
+                                            required="required" />
+                                    </div>
+
+                                    <!-- MOBILE -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Mobile</label>
+                                        <input type="text"
+                                            name="mobile"
+                                            class="form-control"
+                                            required="required" />
+                                    </div>
+
+                                    <!-- IMAGE -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Image</label>
+                                        <input type="file"
+                                            name="image"
+                                            accept="image/*"
+                                            class="form-control"
+                                            required="required" />
+                                    </div>
+
+                                    <!-- DOB -->
+                                    <h5 class="mt-4">Personal Details</h5>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" name="date_of_birth" required="1"
+                                            class="form-control" />
+                                    </div>
+
+                                    <!-- GENDER -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Gender</label>
+                                        <select name="gender" required="1" class="form-control">
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+
+                                    </div>
+
+                                    <!-- BLOOD GROUP -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Blood Group</label>
+                                        <select name="blood_group" required="1" class="form-control">
+                                            <option value="">Select Blood Group</option>
+                                            <option value="a+">A+</option>
+                                            <option value="a-">A-</option>
+                                            <option value="b+">B+</option>
+                                            <option value="b-">B-</option>
+                                            <option value="o+">O+</option>
+                                            <option value="o-">O-</option>
+                                            <option value="ab+">AB+</option>
+                                            <option value="ab-">AB-</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- EDUCATION BOARD -->
+                                    <h5 class="mt-4">Education Information</h5>
+
+                                    <div class="mb-3">
+                                        <label>Education Level</label>
+                                        <select name="edu_type_1" class="form-control">
+                                            <option value="">Select Education Level</option>
+                                            <option value="ssc">SSC</option>
+                                            <option value="hsc">HSC</option>
+                                            <option value="bsc">BSc</option>
+                                            <option value="bsc">MSc</option>
+                                            <option value="bsc">Diploma</option>
+                                            <option value="bsc">Others</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Board/Institution</label>
+                                        <select name="edu_board_1" class="form-control">
+                                            <option value="">Select Board/Institution Name</option>
+                                            <t t-foreach="education_boards" t-as="b">
+                                                <option t-att-value="b.id">
+                                                    <t t-esc="b.name" />
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Subject</label>
+                                        <input type="text" name="edu_subject_1" class="form-control" />
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Result</label>
+                                        <input type="text" name="edu_result_1" class="form-control" />
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Passing Year</label>
+                                        <input type="text" name="edu_year_1" class="form-control" />
+                                    </div>
+
+                                    <!-- MEMBERSHIP TYPE -->
+                                    <h5 class="mt-4">Membership Details</h5>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Membership Type</label>
+                                        <select name="membership_type_id"
+                                            class="form-select"
+                                            required="required">
+                                            <option value="">Select Membership</option>
+                                            <t t-foreach="membership_types" t-as="m">
+                                                <option t-att-value="m.id">
+                                                    <t t-esc="m.name" />
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <!-- SUBMIT -->
+                                    <div class="text-end">
+                                        <button type="submit"
+                                            class="btn btn-primary px-4">
+                                            Submit Application
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="application_success">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <h3>Application Submitted Successfully</h3>
+                <p>Your Application ID: <strong t-esc="application.name" /></p>
+            </div>
+
+            <a t-att-href="'/membership/payment/%s' % application.id"
+                class="btn btn-primary px-4">
+                Go to Payment
+            </a>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- <record id="menu_payment" model="website.menu">
+        <field name="name">Payment</field>
+        <field name="url">/membership/payment</field>
+        <field name="parent_id" ref="website.main_menu" />
+        <field name="sequence">30</field>
+    </record> -->
+
+    <template id="website_payment_form">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <h3>Membership Payment</h3>
+
+                <p>
+                    <strong>Application ID:</strong>
+                    <t t-esc="application.name" />
+                </p>
+                <p>
+                    <strong>Applicant:</strong>
+                    <t t-esc="application.applicant_name" />
+                </p>
+                <p>
+                    <strong>Amount:</strong>
+                    <t t-esc="payment.amount" />
+                </p>
+
+                <form action="/membership/payment/submit" method="post">
+                    <input type="hidden" name="csrf_token"
+                        t-att-value="request.csrf_token()" />
+
+                    <input type="hidden" name="payment_id"
+                        t-att-value="payment.id" />
+
+                    <div class="mb-3">
+                        <label>Payment Method</label>
+                        <select name="payment_method" class="form-control" required="1">
+                            <option value="cash">Cash</option>
+                            <option value="bank">Bank</option>
+                            <option value="mobile">Mobile Banking</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Reference</label>
+                        <input type="text" name="reference" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Confirm Payment
+                    </button>
+                </form>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="payment_success">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <h3>Payment Completed Successfully</h3>
+                <p>Your Payment ID: <strong t-esc="payment.payment_id" /></p>
+                <p>Plz wait for CEO approval</p>
+            </div>
+
+            <!-- <a t-att-href="'/membership/profile/%s' % application.id"
+                class="btn btn-primary px-4">
+                Go to Payment
+            </a> -->
+        </t>
+    </template>
+
+</odoo>

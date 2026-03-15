@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_subscription_tree" model="ir.ui.view">
+        <field name="name">dsl.club.subscription.tree</field>
+        <field name="model">dsl.club.subscription</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="subscription_id" readonly="1" />
+                <field name="member_id" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="months" />
+                <field name="missed_months"/>
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_subscription_form" model="ir.ui.view">
+        <field name="name">dsl.club.subscription.form</field>
+        <field name="model">dsl.club.subscription</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_submit"
+                        type="object"
+                        string="Submit"
+                        class="btn-primary"
+                        invisible="state != 'inactive'" />
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="inactive,active,expired" />
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="subscription_id" />
+                            <field name="member_id" />
+                            <field name="membership_type_id" />
+                        </group>
+
+                        <group>
+                            <field name="months" />
+                            <field name="start_date" />
+                            <field name="end_date" readonly="1" />
+                            <field name="amount" />
+                            <field name="missed_months" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dsl_club_subscription" model="ir.actions.act_window">
+        <field name="name">Subscriptions</field>
+        <field name="res_model">dsl.club.subscription</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

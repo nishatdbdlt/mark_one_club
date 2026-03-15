@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="board_dhaka" model="dsl.club.education.board">
+        <field name="name">Dhaka Board</field>
+    </record>
+
+    <record id="board_rajshahi" model="dsl.club.education.board">
+        <field name="name">Rajshahi Board</field>
+    </record>
+
+    <record id="board_chattogram" model="dsl.club.education.board">
+        <field name="name">Chattogram Board</field>
+    </record>
+
+    <record id="board_cumilla" model="dsl.club.education.board">
+        <field name="name">Cumilla Board</field>
+    </record>
+
+    <record id="board_jessore" model="dsl.club.education.board">
+        <field name="name">Jessore Board</field>
+    </record>
+
+    <record id="board_sylhet" model="dsl.club.education.board">
+        <field name="name">Sylhet Board</field>
+    </record>
+
+    <record id="board_barishal" model="dsl.club.education.board">
+        <field name="name">Barishal Board</field>
+    </record>
+
+</odoo>
